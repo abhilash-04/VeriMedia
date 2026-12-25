@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VeriMedia Offscreen</title>
+    <!--
+      Offscreen document — runs hidden in the extension process.
+      Loads socket.js first so VeriMediaSocket is on globalThis before offscreen.js runs.
+    -->
+  </head>
+  <body>
+    <script src="socket.js"></script>
+    <script src="offscreen.js"></script>
+  </body>
+</html>

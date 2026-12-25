@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* VeriMedia design tokens */
+:root {
+  --color-bg: #0a0f1e;
+  --color-surface: #111827;
+  --color-border: #1f2937;
+  --color-accent: #6366f1;
+  --color-accent-glow: rgba(99, 102, 241, 0.3);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: #f1f5f9;
+  font-family: "Inter", system-ui, sans-serif;
+  margin: 0;
+}

@@ -1,0 +1,1 @@
+"""VeriMedia backend app package."""

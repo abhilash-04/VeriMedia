@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "VeriMedia",
+  "version": "0.1.0",
+  "description": "Real-time media verification and analysis — captures video frames and audio from any tab.",
+
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "storage"
+  ],
+
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VeriMedia"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["audio-processor.js", "socket.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

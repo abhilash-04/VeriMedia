@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VeriMedia</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        width: 280px;
+        background: #060d1f;
+        color: #f1f5f9;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding: 18px 16px 14px;
+        user-select: none;
+      }
+
+      /* ── Header ── */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .logo-icon { font-size: 1.2rem; }
+      header h1 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #818cf8;
+        letter-spacing: -0.3px;
+      }
+      .version {
+        margin-left: auto;
+        font-size: 0.65rem;
+        color: #374151;
+        background: #111827;
+        padding: 2px 6px;
+        border-radius: 20px;
+        border: 1px solid #1f2937;
+      }
+
+      /* ── Status pill ── */
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        background: #0d1424;
+        border: 1px solid #1e2940;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: #1f2937;
+        flex-shrink: 0;
+        transition: background 0.4s, box-shadow 0.4s;
+      }
+      .dot.idle     { background: #374151; }
+      .dot.active   { background: #34d399; box-shadow: 0 0 7px #34d399aa; animation: pulse 2s infinite; }
+      .dot.error    { background: #f87171; box-shadow: 0 0 7px #f87171aa; }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0.55; }
+      }
+
+      #status-text {
+        font-size: 0.78rem;
+        color: #94a3b8;
+        transition: color 0.3s;
+      }
+      #status-text.active { color: #a7f3d0; }
+      #status-text.error  { color: #fca5a5; }
+
+      /* ── Toggle button ── */
+      #toggle-btn {
+        width: 100%;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.1px;
+        transition: background 0.2s, transform 0.1s, opacity 0.2s;
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: #fff;
+      }
+      #toggle-btn:hover:not(:disabled) { background: linear-gradient(135deg, #4338ca, #4f46e5); }
+      #toggle-btn:active:not(:disabled) { transform: scale(0.97); }
+      #toggle-btn.capturing {
+        background: linear-gradient(135deg, #7f1d1d, #991b1b);
+      }
+      #toggle-btn.capturing:hover:not(:disabled) {
+        background: linear-gradient(135deg, #6b1414, #7f1d1d);
+      }
+      #toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      /* ── Footer ── */
+      .footer {
+        margin-top: 10px;
+        font-size: 0.65rem;
+        color: #1f2937;
+        text-align: center;
+      }
+      .footer a { color: #374151; text-decoration: none; }
+
+      /* ── Scores ── */
+      .scores-container {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background: #0a0f1c;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+      }
+      .score-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+      }
+      .score-label {
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.65rem;
+      }
+      .score-value {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .score-bar-track {
+        height: 4px;
+        background: #1e293b;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .score-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 0.3s ease, background-color 0.3s ease;
+      }
+      .overall-score {
+        font-size: 1.5rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+      .overall-label {
+        font-size: 0.75rem;
+        text-align: center;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="logo-icon">🔍</span>
+      <h1>VeriMedia</h1>
+      <span class="version">v0.1</span>
+    </header>
+
+    <div class="status-row">
+      <div id="status-dot" class="dot idle"></div>
+      <span id="status-text">Not capturing</span>
+    </div>
+
+    <div id="scores-container" class="scores-container">
+      <div id="overall-score" class="overall-score">--</div>
+      <div id="overall-label" class="overall-label">Analysing...</div>
+      
+      <div class="score-channel">
+        <div class="score-row">
+          <span class="score-label">Visual</span>
+          <span id="vis-val" class="score-value">--</span>
+        </div>
+        <div class="score-bar-track"><div id="vis-bar" class="score-bar-fill" style="width: 0%"></div></div>
+      </div>
+      
+      <div class="score-channel">
+        <div class="score-row">
+          <span class="score-label">Audio</span>
+          <span id="aud-val" class="score-value">--</span>
+        </div>
+        <div class="score-bar-track"><div id="aud-bar" class="score-bar-fill" style="width: 0%"></div></div>
+      </div>
+      
+      <div class="score-channel">
+        <div class="score-row">
+          <span class="score-label">Context</span>
+          <span id="ctx-val" class="score-value">--</span>
+        </div>
+        <div class="score-bar-track"><div id="ctx-bar" class="score-bar-fill" style="width: 0%"></div></div>
+      </div>
+    </div>
+
+    <button id="toggle-btn" aria-label="Start or stop VeriMedia analysis">
+      ▶&nbsp; Start Analysis
+    </button>
+
+    <p class="footer">Streams to <a href="#">ws://localhost:8000</a></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

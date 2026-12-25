@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+opencv-python
+mediapipe
+librosa
+faster-whisper
+sentence-transformers==3.0.1
+faiss-cpu==1.8.0.post1
+reportlab==4.2.2
+transformers>=4.30.0
+torch
+torchvision
+Pillow
+numpy

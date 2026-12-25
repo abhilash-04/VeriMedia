@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - verimedia_models:/root/.verimedia/models
+    environment:
+      - HOST=0.0.0.0
+      # - MODEL_PATH=/app/models/mesonet.onnx  # Uncomment to use ONNX deepfake classifier
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  dashboard:
+    build:
+      context: ./dashboard
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_WS_URL=ws://localhost:8000/ws/stream
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./dashboard/src:/app/src
+    depends_on:
+      - backend
+
+volumes:
+  verimedia_models:
+    description: "Caches MediaPipe and huggingface models downloaded by the backend"
